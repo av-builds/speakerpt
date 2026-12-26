@@ -9,11 +9,11 @@
   :root {
     --bg: #0a0a0a;
     --surface: #111111;
-    --border: #1f1f1f;
+    --border: #333;
     --accent: #e8ff00;
     --accent2: #ff4d00;
     --text: #f0f0f0;
-    --muted: #555;
+    --muted: #a0a0a0;
     --active-glow: 0 0 30px rgba(232,255,0,0.3), 0 0 60px rgba(232,255,0,0.1);
   }
 
@@ -85,8 +85,8 @@
   }
 
   .subtitle {
-    font-size: 10px;
-    letter-spacing: 6px;
+    font-size: 12px;
+    letter-spacing: 3px;
     color: var(--muted);
     text-transform: uppercase;
     margin-top: 8px;
@@ -100,8 +100,8 @@
     background: rgba(255,77,0,0.1);
     border: 1px solid rgba(255,77,0,0.3);
     border-radius: 4px;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
     color: var(--accent2);
     text-transform: uppercase;
     text-align: center;
@@ -129,8 +129,8 @@
     position: absolute;
     top: 8px;
     left: 12px;
-    font-size: 9px;
-    letter-spacing: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
     color: var(--muted);
     text-transform: uppercase;
   }
@@ -163,62 +163,6 @@
   }
   .device-row.hidden { display: none; }
 
-  /* ── Power button ── */
-  .power-btn {
-    align-self: center;
-    width: 96px;
-    height: 96px;
-    border-radius: 50%;
-    border: 2px solid var(--border);
-    background: #0d0d0d;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s ease, box-shadow 0.2s ease;
-    outline: none;
-    -webkit-tap-highlight-color: transparent;
-    touch-action: manipulation;
-    position: relative;
-  }
-
-  .power-btn svg {
-    width: 34px;
-    height: 34px;
-    stroke: var(--muted);
-    fill: none;
-    stroke-width: 2.5;
-    stroke-linecap: round;
-    transition: stroke 0.2s ease, filter 0.2s ease;
-    pointer-events: none;
-  }
-
-  .power-btn:hover:not(:disabled) { border-color: var(--accent); }
-  .power-btn:hover:not(:disabled) svg { stroke: var(--accent); }
-
-  .power-btn.active {
-    border-color: var(--accent);
-    box-shadow: var(--active-glow), inset 0 0 20px rgba(232,255,0,0.05);
-    animation: pulse-ring 2s infinite;
-  }
-
-  .power-btn.active svg {
-    stroke: var(--accent);
-    filter: drop-shadow(0 0 6px rgba(232,255,0,0.7));
-  }
-
-  .power-btn:disabled {
-    opacity: 0.35;
-    cursor: not-allowed;
-    animation: none !important;
-  }
-
-  @keyframes pulse-ring {
-    0%   { box-shadow: var(--active-glow), 0 0 0 0   rgba(232,255,0,0.2); }
-    70%  { box-shadow: var(--active-glow), 0 0 0 12px rgba(232,255,0,0);   }
-    100% { box-shadow: var(--active-glow), 0 0 0 0   rgba(232,255,0,0);   }
-  }
-
   /* ── Sliders ── */
   .slider-row { display: flex; flex-direction: column; gap: 10px; }
 
@@ -229,8 +173,8 @@
   }
 
   .slider-label {
-    font-size: 9px;
-    letter-spacing: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--muted);
   }
@@ -286,14 +230,15 @@
   /* ── Toggle rows ── */
   .toggle-row {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 12px;
   }
 
   .toggle-label-text {
-    font-size: 9px;
-    letter-spacing: 4px;
+    font-size: 12px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     color: var(--muted);
     flex-shrink: 0;
@@ -312,8 +257,8 @@
     border: none;
     color: var(--muted);
     font-family: 'DM Mono', monospace;
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
     text-transform: uppercase;
     padding: 7px 13px;
     cursor: pointer;
@@ -329,10 +274,6 @@
     color: var(--text);
     background: rgba(255,255,255,0.05);
   }
-
-  /* ── Gate threshold slider hint ── */
-  .gate-row { display: none; }
-  .gate-row.visible { display: flex; }
 
   /* ── Status bar ── */
   .status-bar {
@@ -363,8 +304,8 @@
   }
 
   .status-text {
-    font-size: 10px;
-    letter-spacing: 2px;
+    font-size: 12px;
+    letter-spacing: 1px;
     color: var(--muted);
     text-transform: uppercase;
     flex: 1;
@@ -376,8 +317,6 @@
   .status-text.on    { color: var(--accent); }
   .status-text.error { color: var(--accent2); }
 
-  .latency { font-size: 10px; color: var(--muted); letter-spacing: 2px; flex-shrink: 0; }
-
   /* ── Selects ── */
   select {
     width: 100%;
@@ -386,8 +325,8 @@
     border: 1px solid var(--border);
     color: var(--text);
     font-family: 'DM Mono', monospace;
-    font-size: 11px;
-    padding: 9px 26px 9px 10px;
+    font-size: 14px;
+    padding: 11px 26px 9px 10px;
     border-radius: 2px;
     outline: none;
     cursor: pointer;
@@ -401,578 +340,483 @@
   select:focus { border-color: var(--accent); }
   select option { background: #111; }
 
-  /* ── Footer ── */
-  .footer {
-    font-size: 9px;
-    color: #2a2a2a;
-    letter-spacing: 2px;
-    text-transform: uppercase;
-    text-align: center;
-    padding-bottom: 8px;
+  /* ── Talk button ── */
+  .talk-btn {
+    width: 100%;
+    min-height: 150px;
+    border: 2px solid var(--accent);
+    border-radius: 8px;
+    background: var(--surface);
+    color: var(--accent);
+    font: 500 24px 'DM Mono', monospace;
+    cursor: pointer;
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+    -webkit-touch-callout: none;
+    -webkit-tap-highlight-color: transparent;
   }
+  .talk-btn.live { background: var(--accent); color: #000; box-shadow: var(--active-glow); }
+  .talk-btn.muted { border-color: var(--accent2); color: var(--accent2); }
+  .talk-btn:disabled { opacity: 0.5; cursor: default; }
+
+  .stop-btn {
+    background: transparent;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font: 14px 'DM Mono', monospace;
+    padding: 12px;
+    cursor: pointer;
+  }
+  .stop-btn:disabled { opacity: 0.4; cursor: default; }
+  .stop-btn[hidden] { display: none; }
+  .hint { font-size: 12px; line-height: 1.6; color: var(--muted); }
+  button:focus-visible, select:focus-visible, input:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 </style>
 </head>
 <body>
 <div class="container">
   <div class="header">
     <div class="title">AMPLIFY</div>
-    <div class="subtitle">Live Mic — Speaker Passthrough</div>
+    <div class="subtitle">Live Mic to Speaker</div>
   </div>
 
-  <div class="warning" id="warning"></div>
+  <div class="warning" id="warning" role="alert"></div>
 
   <div class="visualizer-wrap">
-    <span class="visualizer-label">Signal</span>
+    <span class="visualizer-label">Going out</span>
     <canvas id="visualizer"></canvas>
-  </div>
-
-  <div class="panel">
-    <div class="device-grid" id="deviceGrid">
-      <div class="device-row" id="inputRow">
-        <div class="slider-label">↑ Input</div>
-        <select id="micSelect"><option value="">Default Mic</option></select>
-      </div>
-      <div class="device-row hidden" id="outputRow">
-        <div class="slider-label">↓ Output</div>
-        <select id="speakerSelect"><option value="">Default Output</option></select>
-      </div>
-    </div>
-
-    <button class="power-btn" id="powerBtn" title="Toggle passthrough">
-      <svg viewBox="0 0 24 24" aria-hidden="true">
-        <path d="M12 2v6M6.3 6.3a8 8 0 1 0 11.4 0"/>
-      </svg>
-    </button>
-
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">Volume</span>
-        <span class="slider-value" id="volVal">80%</span>
-      </div>
-      <input type="range" id="volumeSlider" min="0" max="150" value="80">
-    </div>
-
-    <div class="slider-row">
-      <div class="slider-header">
-        <span class="slider-label">Input Gain</span>
-        <span class="slider-value" id="gainVal">1.0×</span>
-      </div>
-      <input type="range" id="gainSlider" min="1" max="40" value="10">
-    </div>
-
-    <!-- Echo mode: SPEAKERS uses noise gate, HEADPHONES is clean passthrough -->
-    <div class="toggle-row">
-      <span class="toggle-label-text">Mode</span>
-      <div class="toggle-group">
-        <button class="toggle-btn sel-on" id="modeSpeaker" type="button">Speakers</button>
-        <button class="toggle-btn"        id="modeHeadphones" type="button">Headphones</button>
-      </div>
-    </div>
-
-    <!-- Gate threshold — only shown in Speakers mode -->
-    <div class="slider-row gate-row visible" id="gateRow">
-      <div class="slider-header">
-        <span class="slider-label">Gate Threshold</span>
-        <span class="slider-value" id="gateVal">-40dB</span>
-      </div>
-      <input type="range" id="gateSlider" min="-80" max="-10" value="-40">
-    </div>
   </div>
 
   <div class="status-bar">
     <div class="status-dot" id="statusDot"></div>
-    <div class="status-text" id="statusText">Standby — press power to begin</div>
-    <div class="latency" id="latency"></div>
+    <div class="status-text" id="statusText" role="status">Off. Press Start to begin</div>
   </div>
 
-  <div class="footer">Use headphones mode for cleanest audio · Speakers mode reduces echo</div>
+  <button class="talk-btn" id="talkBtn" type="button">Start</button>
+
+  <div class="panel">
+    <div class="toggle-row">
+      <span class="toggle-label-text">Talk button</span>
+      <div class="toggle-group" id="talkMode">
+        <button class="toggle-btn" type="button" data-v="tap">Tap to mute</button>
+        <button class="toggle-btn" type="button" data-v="hold">Hold to talk</button>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-header">
+        <label class="slider-label" for="volumeSlider">Volume</label>
+        <span class="slider-value" id="volVal"></span>
+      </div>
+      <input type="range" id="volumeSlider" min="0" max="150" value="80">
+    </div>
+
+    <button class="stop-btn" id="stopBtn" type="button" hidden>Turn off</button>
+  </div>
+
+  <div class="panel">
+    <div class="device-grid" id="deviceGrid" data-cols="1">
+      <div class="device-row">
+        <label class="slider-label" for="micSelect">Microphone</label>
+        <select id="micSelect"><option value="">Automatic</option></select>
+      </div>
+      <div class="device-row hidden" id="outputRow">
+        <label class="slider-label" for="speakerSelect">Speaker</label>
+        <select id="speakerSelect"><option value="">System default</option></select>
+      </div>
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-header">
+        <label class="slider-label" for="gainSlider">Mic boost</label>
+        <span class="slider-value" id="gainVal"></span>
+      </div>
+      <input type="range" id="gainSlider" min="5" max="40" value="10">
+    </div>
+
+    <div class="slider-row">
+      <div class="slider-header">
+        <label class="slider-label" for="gateSlider">Background noise cut</label>
+        <span class="slider-value" id="gateVal"></span>
+      </div>
+      <input type="range" id="gateSlider" min="-71" max="-25" value="-50">
+    </div>
+
+    <div class="toggle-row">
+      <span class="toggle-label-text">Delay</span>
+      <div class="toggle-group" id="speedMode">
+        <button class="toggle-btn" type="button" data-v="fast">Lowest</button>
+        <button class="toggle-btn" type="button" data-v="safe">Steadier</button>
+      </div>
+    </div>
+    <p class="hint">Use Steadier only if you hear crackling on Lowest.</p>
+  </div>
+
+  <div class="panel">
+    <div class="slider-header">
+      <span class="slider-label">Real delay</span>
+      <span class="slider-value" id="delayVal">Not tested</span>
+    </div>
+    <p class="hint" id="delayHint">Plays three short chirps through your speaker and times how long they take to reach the mic. Keep the device near the speaker.</p>
+    <button class="stop-btn" id="testBtn" type="button" disabled>Test delay</button>
+  </div>
 </div>
 
+<script src="measure.js"></script>
 <script>
 (function () {
   'use strict';
 
-  // ── DOM ────────────────────────────────────────────────────────────────────
-  var powerBtn       = document.getElementById('powerBtn');
-  var volumeSlider   = document.getElementById('volumeSlider');
-  var gainSlider     = document.getElementById('gainSlider');
-  var gateSlider     = document.getElementById('gateSlider');
-  var volVal         = document.getElementById('volVal');
-  var gainVal        = document.getElementById('gainVal');
-  var gateVal        = document.getElementById('gateVal');
-  var statusDot      = document.getElementById('statusDot');
-  var statusText     = document.getElementById('statusText');
-  var latencyEl      = document.getElementById('latency');
-  var micSelect      = document.getElementById('micSelect');
-  var speakerSelect  = document.getElementById('speakerSelect');
-  var outputRow      = document.getElementById('outputRow');
-  var deviceGrid     = document.getElementById('deviceGrid');
-  var canvas         = document.getElementById('visualizer');
-  var canvasCtx      = canvas.getContext('2d');
-  var warningEl      = document.getElementById('warning');
-  var modeSpeakerBtn = document.getElementById('modeSpeaker');
-  var modeHpBtn      = document.getElementById('modeHeadphones');
-  var gateRow        = document.getElementById('gateRow');
+  var $ = function (id) { return document.getElementById(id); };
+  var talkBtn = $('talkBtn'), stopBtn = $('stopBtn'), testBtn = $('testBtn');
+  var volumeSlider = $('volumeSlider'), gainSlider = $('gainSlider'), gateSlider = $('gateSlider');
+  var micSelect = $('micSelect'), speakerSelect = $('speakerSelect');
+  var canvas = $('visualizer'), canvasCtx = canvas.getContext('2d');
 
-  // ── Capability detection ───────────────────────────────────────────────────
-  var AudioCtxCtor = window.AudioContext || window.webkitAudioContext || null;
-  var canGetMic    = !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
-  var canSetSink   = AudioCtxCtor
-    ? (typeof AudioCtxCtor.prototype.setSinkId === 'function') : false;
-
-  // Android Chrome on file:// blocks mic — detect and warn
-  var isAndroid  = /android/i.test(navigator.userAgent);
-  var isFileProto = location.protocol === 'file:';
-
-  function showWarning(msg) {
-    warningEl.innerHTML = msg;
-    warningEl.classList.add('visible');
-  }
-
-  if (!AudioCtxCtor) {
-    showWarning('Web Audio API not supported in this browser.');
-    powerBtn.disabled = true;
-  } else if (!canGetMic) {
-    showWarning('Microphone access requires HTTPS.<br>Please host this file on a web server.');
-    powerBtn.disabled = true;
-  } else if (isAndroid && isFileProto) {
-    showWarning('Android Chrome requires HTTPS for mic access.<br>Host on GitHub Pages or Netlify — see instructions.');
-    powerBtn.disabled = true;
-  }
-
-  // Hide output row until confirmed supported
-  setOutputRowVisible(false);
-
-  function setOutputRowVisible(v) {
-    if (v) { outputRow.classList.remove('hidden'); deviceGrid.setAttribute('data-cols','2'); }
-    else   { outputRow.classList.add('hidden');    deviceGrid.setAttribute('data-cols','1'); }
-  }
+  // ── Saved settings ─────────────────────────────────────────────────────────
+  var settings = { talkMode: 'tap', speed: 'fast', volume: 80, gain: 10, gate: -50 };
+  try { Object.assign(settings, JSON.parse(localStorage.getItem('amplify') || '{}')); } catch (e) {}
+  function save() { try { localStorage.setItem('amplify', JSON.stringify(settings)); } catch (e) {} }
 
   // ── State ──────────────────────────────────────────────────────────────────
-  var audioCtx        = null;
-  var stream          = null;
-  var sourceNode      = null;
-  var gainNode        = null;       // input gain
-  var compNode        = null;       // dynamics compressor (limiter / feedback brake)
-  var filterNode      = null;       // high-pass filter (cuts echo-prone low freqs)
-  var gateNode        = null;       // ScriptProcessor noise gate
-  var analyserNode    = null;       // visualiser tap (parallel, NOT in signal chain)
-  var gainOutputNode  = null;       // output volume
-  var isActive        = false;
-  var isBusy          = false;
-  var speakersMode    = true;       // true = speakers (gate+filter), false = headphones (clean)
-  var pendingMicId    = '';
-  var pendingSpeakerId = '';
+  var ctx = null, stream = null, source = null, voice = null, analyser = null, wakeLock = null;
+  var active = false, busy = false, testing = false;
+  var muted = false, held = false;
+  var notice = ''; // extra line shown in the status bar while live
 
-  // ── Canvas ─────────────────────────────────────────────────────────────────
-  function resizeCanvas() {
-    var dpr = window.devicePixelRatio || 1;
-    var w = canvas.offsetWidth, h = canvas.offsetHeight;
-    if (w > 0 && h > 0) { canvas.width = w * dpr; canvas.height = h * dpr; }
+  // ── Support check ──────────────────────────────────────────────────────────
+  var canSetSink = !!window.AudioContext && 'setSinkId' in AudioContext.prototype;
+  var supported = !!(window.AudioContext && window.AudioWorkletNode &&
+                     navigator.mediaDevices && navigator.mediaDevices.getUserMedia);
+  function warn(msg) {
+    $('warning').textContent = msg;
+    $('warning').classList.toggle('visible', !!msg);
   }
-  window.addEventListener('resize', resizeCanvas);
-  requestAnimationFrame(function(){ requestAnimationFrame(resizeCanvas); });
+  if (!supported) {
+    warn(window.isSecureContext
+      ? 'This browser is too old for live audio. Please use an up-to-date Chrome or Edge.'
+      : 'The microphone only works on a secure (https) page.');
+    talkBtn.disabled = true;
+  }
 
-  // ── Visualiser (reads from analyser which is tapped in parallel) ───────────
+  // ── Display ────────────────────────────────────────────────────────────────
+  function isTalking() { return active && !testing && (settings.talkMode === 'hold' ? held : !muted); }
+
+  function render(error) {
+    var talking = isTalking(), hold = settings.talkMode === 'hold';
+    var label = 'Start', text = 'Off. Press Start to begin', dot = '';
+    if (busy) { label = 'Starting…'; text = 'Starting…'; }
+    else if (error) { text = error; dot = 'error'; }
+    else if (testing) { label = 'Testing…'; text = 'Testing delay'; }
+    else if (active && talking) { label = hold ? 'Talking' : 'Live. Tap to mute'; text = 'Live'; dot = 'on'; }
+    else if (active) { label = hold ? 'Hold to talk' : 'Muted. Tap to talk'; text = hold ? 'Ready, not sending' : 'Muted'; }
+    if (active && notice && !error) text += ' · ' + notice;
+    talkBtn.textContent = label;
+    talkBtn.disabled = !supported || busy || testing;
+    talkBtn.classList.toggle('live', talking);
+    talkBtn.classList.toggle('muted', active && !talking);
+    $('statusDot').className = 'status-dot ' + dot;
+    $('statusText').className = 'status-text ' + dot;
+    $('statusText').textContent = text;
+    stopBtn.hidden = !active;
+    testBtn.disabled = !active || testing || busy;
+    document.querySelectorAll('.toggle-group').forEach(function (g) {
+      var current = g.id === 'talkMode' ? settings.talkMode : settings.speed;
+      g.querySelectorAll('button').forEach(function (b) {
+        b.classList.toggle('sel-on', b.dataset.v === current);
+        b.setAttribute('aria-pressed', b.dataset.v === current);
+      });
+    });
+    $('volVal').textContent = settings.volume + '%';
+    $('gainVal').textContent = (settings.gain / 10).toFixed(1) + '×';
+    $('gateVal').textContent = settings.gate <= -71 ? 'Off' : settings.gate + ' dB';
+  }
+
+  function sendParams() {
+    if (!voice) return;
+    voice.port.postMessage({
+      type: 'params',
+      gain: settings.gain / 10,
+      volume: settings.volume / 100,
+      gateDb: settings.gate <= -71 ? null : settings.gate,
+      talk: isTalking()
+    });
+  }
+  function update() { sendParams(); render(); }
+
+  // ── Devices ────────────────────────────────────────────────────────────────
+  function isBluetoothMic(label) { return /bluetooth|hands-?free|airpods|buds/i.test(label || ''); }
+
+  function fill(select, devices, firstLabel, name) {
+    var keep = select.value;
+    select.innerHTML = '';
+    select.appendChild(new Option(firstLabel, ''));
+    devices.forEach(function (d, i) { select.appendChild(new Option(d.label || name + ' ' + (i + 1), d.deviceId)); });
+    if (Array.from(select.options).some(function (o) { return o.value === keep; })) select.value = keep;
+  }
+
+  async function refreshDevices() {
+    if (!supported) return [];
+    var all = (await navigator.mediaDevices.enumerateDevices()).filter(function (d) {
+      return d.deviceId && d.deviceId !== 'default' && d.deviceId !== 'communications';
+    });
+    var mics = all.filter(function (d) { return d.kind === 'audioinput'; });
+    var outs = all.filter(function (d) { return d.kind === 'audiooutput'; });
+    fill(micSelect, mics, 'Automatic', 'Microphone');
+    var showOut = canSetSink && outs.length > 0;
+    if (showOut) fill(speakerSelect, outs, 'System default', 'Speaker');
+    $('outputRow').classList.toggle('hidden', !showOut);
+    $('deviceGrid').setAttribute('data-cols', showOut ? '2' : '1');
+    return mics;
+  }
+
+  function openMic(id) {
+    return navigator.mediaDevices.getUserMedia({
+      audio: {
+        deviceId: id ? { exact: id } : undefined,
+        // Call processing adds delay, dulls the voice, and can switch a
+        // Bluetooth speaker into low-quality call mode. Keep it all off.
+        echoCancellation: false,
+        noiseSuppression: false,
+        autoGainControl: false,
+        channelCount: 1,
+        latency: 0
+      }
+    });
+  }
+
+  function stopTracks(s) { if (s) s.getTracks().forEach(function (t) { t.onended = null; t.stop(); }); }
+
+  async function connectMic() {
+    var next = await openMic(micSelect.value);
+    var mics = [];
+    try { mics = await refreshDevices(); } catch (e) {}
+    notice = '';
+    // A Bluetooth mic adds delay and drops the speaker to phone-call quality.
+    if (isBluetoothMic(next.getAudioTracks()[0].label)) {
+      var other = !micSelect.value && mics.find(function (d) { return d.label && !isBluetoothMic(d.label); });
+      if (other) {
+        stopTracks(next);
+        next = await openMic(other.deviceId);
+        micSelect.value = other.deviceId;
+        notice = 'avoided the Bluetooth mic';
+      } else {
+        notice = 'Bluetooth mic adds delay';
+      }
+    }
+    if (source) source.disconnect();
+    stopTracks(stream);
+    stream = next;
+    stream.getAudioTracks()[0].onended = function () { stop('Microphone disconnected'); };
+    source = ctx.createMediaStreamSource(stream);
+    source.connect(voice);
+  }
+
+  // ── Start / stop ───────────────────────────────────────────────────────────
+  function errorText(e) {
+    switch (e && e.name) {
+      case 'NotAllowedError': return 'Microphone permission was denied';
+      case 'NotFoundError': return 'No microphone found';
+      case 'NotReadableError': return 'Microphone is in use by another app';
+      case 'OverconstrainedError': micSelect.value = ''; return 'That mic is unavailable. Try again';
+      default: return (e && e.message) || 'Could not start';
+    }
+  }
+
+  async function start() {
+    if (busy || active || !supported) return;
+    busy = true; muted = false; held = false;
+    render();
+    var error = '';
+    try {
+      // 0 asks for the smallest buffer the device can manage.
+      ctx = new AudioContext({ latencyHint: settings.speed === 'fast' ? 0 : 0.04 });
+      var resumed = ctx.resume(); // while the tap still counts as a user gesture
+      await ctx.audioWorklet.addModule('pt-processor.js');
+      voice = new AudioWorkletNode(ctx, 'pt-processor', {
+        numberOfInputs: 1, numberOfOutputs: 1, outputChannelCount: [1],
+        channelCount: 1, channelCountMode: 'explicit'
+      });
+      voice.port.onmessage = function (e) { if (e.data.type === 'measured') showDelay(e.data); };
+      voice.onprocessorerror = function () { stop('Audio engine stopped. Press Start again'); };
+      analyser = ctx.createAnalyser(); // side tap for the display, not in the voice path
+      analyser.fftSize = 256;
+      voice.connect(analyser);
+      await connectMic();
+      if (speakerSelect.value && canSetSink) await ctx.setSinkId(speakerSelect.value);
+      voice.connect(ctx.destination);
+      await resumed;
+      active = true;
+      keepAwake();
+    } catch (e) {
+      error = errorText(e);
+      await teardown();
+    }
+    busy = false;
+    resetDelay();
+    if (error) render(error); else update();
+  }
+
+  async function teardown() {
+    active = false; testing = false; held = false;
+    if (voice) { voice.port.postMessage({ type: 'stop' }); voice.disconnect(); }
+    if (source) source.disconnect();
+    stopTracks(stream);
+    var old = ctx;
+    ctx = stream = source = voice = analyser = null;
+    if (wakeLock) { wakeLock.release().catch(function () {}); wakeLock = null; }
+    if (old) { try { await old.close(); } catch (e) {} }
+  }
+
+  async function stop(error) {
+    if (busy || !ctx) return;
+    busy = true;
+    await teardown();
+    busy = false;
+    resetDelay();
+    render(error);
+  }
+
+  async function keepAwake() {
+    if (!navigator.wakeLock || !active || document.hidden) return;
+    try { wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
+  }
+
+  // ── Talk button ────────────────────────────────────────────────────────────
+  function press() {
+    if (!active || testing) return;
+    if (settings.talkMode === 'hold') held = true; else muted = !muted;
+    update();
+  }
+  function release() { if (held) { held = false; update(); } }
+
+  var startedByPointer = false;
+  talkBtn.addEventListener('pointerdown', function (e) {
+    if (e.button !== 0) return;
+    startedByPointer = active;
+    if (!active) return; // starting happens on click, a full tap
+    talkBtn.setPointerCapture(e.pointerId);
+    press();
+  });
+  ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(function (n) { talkBtn.addEventListener(n, release); });
+  talkBtn.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+  talkBtn.addEventListener('click', function (e) {
+    if (!active) { if (!startedByPointer) start(); }
+    else if (e.detail === 0 && settings.talkMode === 'tap') press(); // keyboard Enter
+    startedByPointer = false;
+  });
+
+  // Space bar = talk button while live, wherever the focus is.
+  document.addEventListener('keydown', function (e) {
+    if (e.code !== 'Space' || !active || e.target.tagName === 'SELECT') return;
+    e.preventDefault();
+    if (!e.repeat) press();
+  });
+  document.addEventListener('keyup', function (e) {
+    if (e.code !== 'Space' || !active || e.target.tagName === 'SELECT') return;
+    e.preventDefault();
+    release();
+  });
+  window.addEventListener('blur', release); // never leave the mic stuck open
+
+  // ── Controls ───────────────────────────────────────────────────────────────
+  stopBtn.addEventListener('click', function () { stop(); });
+  [[volumeSlider, 'volume'], [gainSlider, 'gain'], [gateSlider, 'gate']].forEach(function (p) {
+    p[0].value = settings[p[1]];
+    p[0].addEventListener('input', function () { settings[p[1]] = Number(p[0].value); save(); update(); });
+  });
+  $('talkMode').addEventListener('click', function (e) {
+    if (!e.target.dataset.v) return;
+    settings.talkMode = e.target.dataset.v; muted = false; held = false; save(); update();
+  });
+  $('speedMode').addEventListener('click', async function (e) {
+    var v = e.target.dataset.v;
+    if (!v || v === settings.speed || busy) return;
+    settings.speed = v; save(); render();
+    if (active) {
+      var wasMuted = muted;
+      await stop(); await start();
+      if (active && wasMuted) { muted = true; update(); }
+    }
+  });
+
+  micSelect.addEventListener('change', async function () {
+    if (!active || busy) return;
+    busy = true; render();
+    var error = '';
+    try { await connectMic(); } catch (e) { error = errorText(e); }
+    busy = false; resetDelay();
+    if (error) stop(error); else update();
+  });
+  speakerSelect.addEventListener('change', async function () {
+    if (!active) return;
+    try { await ctx.setSinkId(speakerSelect.value); resetDelay(); }
+    catch (e) { speakerSelect.value = ''; notice = 'could not switch speaker'; render(); }
+  });
+  if (supported) {
+    navigator.mediaDevices.addEventListener('devicechange', function () {
+      refreshDevices().catch(function () {});
+      if (!testing) resetDelay();
+    });
+    refreshDevices().catch(function () {});
+  }
+
+  // Stay live when you switch to another window (slides, for example).
+  document.addEventListener('visibilitychange', function () {
+    if (document.hidden || !active) return;
+    if (ctx.state !== 'running') ctx.resume();
+    keepAwake();
+  });
+
+  // ── Delay test ─────────────────────────────────────────────────────────────
+  var delayHelp = $('delayHint').textContent;
+  function resetDelay() { $('delayVal').textContent = 'Not tested'; $('delayHint').textContent = delayHelp; }
+
+  testBtn.addEventListener('click', function () {
+    if (!active || testing) return;
+    testing = true; held = false;
+    render();
+    voice.port.postMessage({ type: 'measure', level: Math.min(0.8, settings.volume / 100) });
+  });
+
+  function showDelay(result) {
+    testing = false;
+    var ms = analyseDelay(result), hint;
+    if (ms === null) {
+      $('delayVal').textContent = 'Not heard';
+      hint = 'The mic could not hear the chirps. Turn the volume up, move closer to the speaker and try again.';
+    } else {
+      $('delayVal').textContent = Math.round(ms) + ' ms';
+      hint = ms <= 30 ? 'Excellent. This will feel instant.'
+        : ms <= 60 ? 'Good. Most people will not notice it.'
+        : ms <= 120 ? 'Noticeable. Set Delay to Lowest and use a cable if you can.'
+        : 'Too long for comfortable live speech. This is typical of Bluetooth. Use a cable.';
+    }
+    $('delayHint').textContent = hint;
+    update();
+  }
+
+  // ── Display bars ───────────────────────────────────────────────────────────
+  var bins = new Uint8Array(128);
   (function draw() {
     requestAnimationFrame(draw);
-    var W = canvas.width, H = canvas.height;
-    if (!W || !H) return;
+    var dpr = window.devicePixelRatio || 1;
+    var W = Math.round(canvas.clientWidth * dpr), H = Math.round(canvas.clientHeight * dpr);
+    if (canvas.width !== W || canvas.height !== H) { canvas.width = W; canvas.height = H; }
     canvasCtx.clearRect(0, 0, W, H);
-    if (!analyserNode || !isActive) {
-      canvasCtx.strokeStyle = '#1f1f1f';
-      canvasCtx.lineWidth = 1.5;
-      canvasCtx.beginPath(); canvasCtx.moveTo(0, H/2); canvasCtx.lineTo(W, H/2); canvasCtx.stroke();
-      return;
-    }
-    var buf = new Uint8Array(analyserNode.frequencyBinCount);
-    analyserNode.getByteFrequencyData(buf);
-    var bw = (W / buf.length) * 2.5, x = 0;
-    for (var i = 0; i < buf.length; i++) {
-      var v = buf[i] / 255;
-      if (v > 0) {
-        canvasCtx.fillStyle = 'rgba(232,255,0,' + (0.3 + v * 0.7) + ')';
-        canvasCtx.fillRect(x, H - v * H * 0.85, Math.max(bw - 1, 1), v * H * 0.85);
-      }
-      x += bw + 1;
+    if (!analyser) return;
+    analyser.getByteFrequencyData(bins);
+    var n = 64, bw = W / n;
+    for (var i = 0; i < n; i++) {
+      var v = bins[i] / 255;
+      canvasCtx.fillStyle = 'rgba(232,255,0,' + (0.3 + v * 0.7) + ')';
+      canvasCtx.fillRect(i * bw, H - v * H * 0.85, Math.max(bw - 2, 1), v * H * 0.85);
     }
   })();
 
-  // ── Status ─────────────────────────────────────────────────────────────────
-  function setStatus(state, msg, lat) {
-    statusDot.className  = 'status-dot'  + (state ? ' ' + state : '');
-    statusText.className = 'status-text' + (state ? ' ' + state : '');
-    statusText.textContent = msg;
-    latencyEl.textContent  = lat || '';
-  }
-
-  // ── Device population ──────────────────────────────────────────────────────
-  async function populateDevices() {
-    if (!canGetMic || !navigator.mediaDevices.enumerateDevices) return;
-    try {
-      var devices  = await navigator.mediaDevices.enumerateDevices();
-      var mics     = devices.filter(function(d){ return d.kind === 'audioinput'; });
-      var speakers = devices.filter(function(d){ return d.kind === 'audiooutput'; });
-
-      var prevMic = pendingMicId || micSelect.value;
-      var prevSpk = pendingSpeakerId || speakerSelect.value;
-
-      micSelect.innerHTML = '';
-      micSelect.appendChild(new Option('Default Mic', ''));
-      mics.forEach(function(d, i) {
-        if (d.deviceId === 'default' || d.deviceId === 'communications') return;
-        micSelect.appendChild(new Option(d.label || ('Microphone ' + (i+1)), d.deviceId));
-      });
-      if (prevMic && Array.from(micSelect.options).some(function(o){ return o.value === prevMic; })) {
-        micSelect.value = prevMic; pendingMicId = prevMic;
-      } else { pendingMicId = ''; }
-
-      var realSpk = speakers.filter(function(d){
-        return d.deviceId !== 'default' && d.deviceId !== 'communications';
-      });
-      if (canSetSink && realSpk.length > 0) {
-        speakerSelect.innerHTML = '';
-        speakerSelect.appendChild(new Option('Default Output', ''));
-        realSpk.forEach(function(d, i) {
-          speakerSelect.appendChild(new Option(d.label || ('Speaker '+(i+1)), d.deviceId));
-        });
-        if (prevSpk && Array.from(speakerSelect.options).some(function(o){ return o.value === prevSpk; })) {
-          speakerSelect.value = prevSpk; pendingSpeakerId = prevSpk;
-        } else { pendingSpeakerId = ''; }
-        setOutputRowVisible(true);
-      } else {
-        setOutputRowVisible(false);
-        pendingSpeakerId = '';
-      }
-    } catch(e) { console.warn('populateDevices:', e); }
-  }
-  populateDevices();
-
-  // ── Noise gate via ScriptProcessorNode ─────────────────────────────────────
-  // ScriptProcessorNode is deprecated but works on ALL browsers/platforms
-  // including iOS Safari, old Android, file://, etc.
-  // AudioWorklet would be better but requires HTTPS + module loading.
-  //
-  // The gate: if the RMS level of a buffer is below the threshold, output silence.
-  // This breaks the feedback loop — quiet room reflections are gated out.
-  function createGateNode(ctx, thresholdDb) {
-    var bufSize = 256; // smallest buffer = least added latency
-    var gate = ctx.createScriptProcessor(bufSize, 1, 1);
-    var thresholdLinear = dbToLinear(thresholdDb);
-    gate._thresholdDb = thresholdDb;
-
-    gate.onaudioprocess = function(e) {
-      var input  = e.inputBuffer.getChannelData(0);
-      var output = e.outputBuffer.getChannelData(0);
-      // Compute RMS of this buffer
-      var sum = 0;
-      for (var i = 0; i < input.length; i++) sum += input[i] * input[i];
-      var rms = Math.sqrt(sum / input.length);
-      if (rms < thresholdLinear) {
-        // Below threshold — output silence
-        for (var j = 0; j < output.length; j++) output[j] = 0;
-      } else {
-        // Above threshold — pass through
-        for (var k = 0; k < output.length; k++) output[k] = input[k];
-      }
-    };
-    return gate;
-  }
-
-  function dbToLinear(db) {
-    return Math.pow(10, db / 20);
-  }
-
-  // ── Teardown ───────────────────────────────────────────────────────────────
-  async function teardown() {
-    var nodes = [gainOutputNode, gateNode, filterNode, compNode, analyserNode, gainNode, sourceNode];
-    for (var i = 0; i < nodes.length; i++) {
-      try { if (nodes[i]) nodes[i].disconnect(); } catch(e) {}
-      // Kill ScriptProcessor's callback to prevent zombie processing
-      if (nodes[i] && nodes[i].onaudioprocess) nodes[i].onaudioprocess = null;
-    }
-    sourceNode = gainNode = compNode = filterNode = gateNode = analyserNode = gainOutputNode = null;
-    if (stream) { stream.getTracks().forEach(function(t){ t.stop(); }); stream = null; }
-    if (audioCtx) { try { await audioCtx.close(); } catch(e) {} audioCtx = null; }
-  }
-
-  // ── Start ──────────────────────────────────────────────────────────────────
-  // MUST be called from a direct synchronous user gesture (click/touchend).
-  // iOS Safari requires AudioContext creation to happen before any await.
-  async function startPassthrough() {
-    if (isBusy || !AudioCtxCtor || !canGetMic) return;
-    isBusy = true;
-    powerBtn.disabled = true;
-    setStatus('', 'Requesting permission\u2026');
-
-    // ── STEP 1: Create AudioContext synchronously (iOS requirement) ──
-    var newCtx = null;
-    try {
-      newCtx = new AudioCtxCtor({ latencyHint: 'interactive' });
-    } catch(e) {
-      try { newCtx = new AudioCtxCtor(); } catch(e2) {
-        setStatus('error', 'Audio engine unavailable');
-        isBusy = false; powerBtn.disabled = false; return;
-      }
-    }
-
-    // ── STEP 2: Async operations ──
-    try {
-      var micId     = pendingMicId;
-      var speakerId = canSetSink ? pendingSpeakerId : '';
-
-      // Build getUserMedia constraints.
-      // KEY DECISION: We always set echoCancellation: FALSE.
-      // Browser AEC is designed for video calls and kills passthrough audio.
-      // We handle echo ourselves with a noise gate + high-pass filter instead.
-      var constraints = {
-        audio: {
-          deviceId:         micId ? { exact: micId } : undefined,
-          echoCancellation: false,  // browser AEC destroys passthrough — we gate instead
-          noiseSuppression: false,  // same — kills audio
-          autoGainControl:  false,  // we control gain manually
-          latency:          0       // request minimum hardware buffer
-        }
-      };
-
-      stream = await navigator.mediaDevices.getUserMedia(constraints);
-
-      // Re-populate device labels now that permission is granted
-      populateDevices(); // fire-and-forget
-
-      // Route to chosen output device (Chrome 110+ only)
-      if (speakerId && typeof newCtx.setSinkId === 'function') {
-        try { await newCtx.setSinkId(speakerId); } catch(e) {}
-      }
-
-      // Resume context (required; iOS allowed because ctx was created synchronously above)
-      if (newCtx.state === 'suspended') await newCtx.resume();
-
-      audioCtx = newCtx;
-      newCtx = null; // ownership transferred
-
-      // ── STEP 3: Build audio graph ──────────────────────────────────────────
-      //
-      // SIGNAL CHAIN (Speakers mode):
-      //   mic → inputGain → compressor → highPassFilter → noiseGate → outputGain → speakers
-      //                                                              ↘ analyser (visualiser only)
-      //
-      // SIGNAL CHAIN (Headphones mode — clean, no processing):
-      //   mic → inputGain → outputGain → headphones
-      //                   ↘ analyser (visualiser only)
-      //
-      // The analyser is tapped BEFORE the output gain but PARALLEL to the chain
-      // using a second connect(). It does NOT add any latency to the signal path.
-
-      sourceNode = audioCtx.createMediaStreamSource(stream);
-
-      gainNode = audioCtx.createGain();
-      gainNode.gain.value = Number(gainSlider.value) / 10;
-
-      gainOutputNode = audioCtx.createGain();
-      gainOutputNode.gain.value = Number(volumeSlider.value) / 100;
-
-      // Analyser — tapped in parallel, adds zero latency to signal
-      analyserNode = audioCtx.createAnalyser();
-      analyserNode.fftSize = 256;
-      analyserNode.smoothingTimeConstant = 0.8;
-
-      if (speakersMode) {
-        // ── Speakers mode: add feedback protection chain ──
-
-        // High-pass filter: cuts frequencies below 100Hz.
-        // Low frequencies build resonance and echo faster; cutting them
-        // breaks the feedback loop without affecting voice intelligibility.
-        filterNode = audioCtx.createBiquadFilter();
-        filterNode.type = 'highpass';
-        filterNode.frequency.value = 100;
-        filterNode.Q.value = 0.7;
-
-        // Compressor acting as a limiter: prevents runaway gain from feedback.
-        // Threshold low, ratio high = hard limiter. Attack fast so spikes are caught.
-        compNode = audioCtx.createDynamicsCompressor();
-        compNode.threshold.value = -20;
-        compNode.knee.value      = 3;
-        compNode.ratio.value     = 16;
-        compNode.attack.value    = 0.002; // 2ms — catches feedback spikes fast
-        compNode.release.value   = 0.1;
-
-        // Noise gate: cuts audio below threshold, breaking the feedback loop
-        var gateThreshDb = Number(gateSlider.value);
-        gateNode = createGateNode(audioCtx, gateThreshDb);
-
-        // Wire: mic → gain → compressor → filter → gate → outputGain → speakers
-        sourceNode .connect(gainNode);
-        gainNode   .connect(compNode);
-        compNode   .connect(filterNode);
-        filterNode .connect(gateNode);
-        gateNode   .connect(gainOutputNode);
-        gainOutputNode.connect(audioCtx.destination);
-
-        // Analyser tap (parallel off gainNode — before all processing)
-        gainNode.connect(analyserNode);
-
-      } else {
-        // ── Headphones mode: clean direct passthrough ──
-        sourceNode    .connect(gainNode);
-        gainNode      .connect(gainOutputNode);
-        gainOutputNode.connect(audioCtx.destination);
-        gainNode.connect(analyserNode);
-      }
-
-      isActive = true;
-      powerBtn.classList.add('active');
-      var lat = audioCtx.baseLatency != null
-        ? (Math.round(audioCtx.baseLatency * 1000) + 'ms') : '';
-      var modeLabel = speakersMode ? 'Speakers mode' : 'Headphones mode';
-      setStatus('on', 'Live \u2014 ' + modeLabel, lat);
-
-    } catch(e) {
-      if (newCtx) { try { newCtx.close(); } catch(_) {} }
-      await teardown();
-      isActive = false;
-      powerBtn.classList.remove('active');
-      var msg;
-      var n = e.name || '';
-      if (n === 'NotAllowedError' || n === 'PermissionDeniedError') {
-        msg = 'Mic permission denied';
-      } else if (n === 'NotFoundError' || n === 'DevicesNotFoundError') {
-        msg = 'No microphone found';
-      } else if (n === 'NotReadableError' || n === 'TrackStartError') {
-        msg = 'Mic in use by another app';
-      } else if (n === 'OverconstrainedError' || n === 'ConstraintNotSatisfiedError') {
-        msg = 'Selected mic unavailable \u2014 try Default';
-        pendingMicId = ''; micSelect.value = '';
-      } else {
-        msg = e.message || 'Could not start';
-      }
-      setStatus('error', msg);
-    }
-    isBusy = false;
-    powerBtn.disabled = false;
-  }
-
-  // ── Stop ───────────────────────────────────────────────────────────────────
-  async function stopPassthrough() {
-    if (isBusy) return;
-    isBusy = true;
-    powerBtn.disabled = true;
-    await teardown();
-    isActive = false;
-    powerBtn.classList.remove('active');
-    setStatus('', 'Standby \u2014 press power to begin');
-    isBusy = false;
-    powerBtn.disabled = false;
-  }
-
-  // ── Power button ───────────────────────────────────────────────────────────
-  var touchHandled = false;
-
-  powerBtn.addEventListener('touchend', function(e) {
-    e.preventDefault();
-    touchHandled = true;
-    if (isBusy) return;
-    if (isActive) { stopPassthrough(); } else { startPassthrough(); }
-  }, { passive: false });
-
-  powerBtn.addEventListener('click', function() {
-    if (touchHandled) { touchHandled = false; return; }
-    if (isBusy) return;
-    if (isActive) { stopPassthrough(); } else { startPassthrough(); }
-  });
-
-  // ── Volume ─────────────────────────────────────────────────────────────────
-  volumeSlider.addEventListener('input', function() {
-    var v = Number(volumeSlider.value);
-    volVal.textContent = v + '%';
-    if (gainOutputNode) gainOutputNode.gain.value = v / 100;
-  });
-
-  // ── Input gain ─────────────────────────────────────────────────────────────
-  gainSlider.addEventListener('input', function() {
-    var v = Number(gainSlider.value) / 10;
-    gainVal.textContent = v.toFixed(1) + '\u00d7';
-    if (gainNode) gainNode.gain.value = v;
-  });
-
-  // ── Gate threshold ─────────────────────────────────────────────────────────
-  gateSlider.addEventListener('input', function() {
-    var db = Number(gateSlider.value);
-    gateVal.textContent = db + 'dB';
-    // Update gate node threshold live without restarting
-    if (gateNode) {
-      gateNode._thresholdDb = db;
-      // Rebuild the linear threshold that onaudioprocess reads
-      var linear = dbToLinear(db);
-      gateNode.onaudioprocess = (function(thresh) {
-        return function(e) {
-          var inp = e.inputBuffer.getChannelData(0);
-          var out = e.outputBuffer.getChannelData(0);
-          var sum = 0;
-          for (var i = 0; i < inp.length; i++) sum += inp[i] * inp[i];
-          var rms = Math.sqrt(sum / inp.length);
-          if (rms < thresh) {
-            for (var j = 0; j < out.length; j++) out[j] = 0;
-          } else {
-            for (var k = 0; k < out.length; k++) out[k] = inp[k];
-          }
-        };
-      })(linear);
-    }
-  });
-
-  // ── Mode toggle ────────────────────────────────────────────────────────────
-  function setMode(speakers) {
-    speakersMode = speakers;
-    if (speakers) {
-      modeSpeakerBtn.classList.add('sel-on');
-      modeHpBtn.classList.remove('sel-on');
-      gateRow.classList.add('visible');
-    } else {
-      modeSpeakerBtn.classList.remove('sel-on');
-      modeHpBtn.classList.add('sel-on');
-      gateRow.classList.remove('visible');
-    }
-    if (isActive && !isBusy) {
-      stopPassthrough().then(function() {
-        setStatus('', 'Mode changed \u2014 press power to restart');
-      });
-    }
-  }
-
-  function addToggle(btn, val) {
-    btn.addEventListener('click', function() { setMode(val); });
-    btn.addEventListener('touchend', function(e) {
-      e.preventDefault(); setMode(val);
-    }, { passive: false });
-  }
-  addToggle(modeSpeakerBtn, true);
-  addToggle(modeHpBtn, false);
-
-  // ── Device selectors ────────────────────────────────────────────────────────
-  micSelect.addEventListener('change', function() {
-    pendingMicId = micSelect.value;
-    if (isActive && !isBusy) {
-      stopPassthrough().then(function() {
-        setStatus('', 'Mic changed \u2014 press power to restart');
-      });
-    }
-  });
-
-  speakerSelect.addEventListener('change', function() {
-    pendingSpeakerId = speakerSelect.value;
-    if (isActive && !isBusy) {
-      stopPassthrough().then(function() {
-        setStatus('', 'Output changed \u2014 press power to restart');
-      });
-    }
-  });
-
-  // ── Page visibility ─────────────────────────────────────────────────────────
-  document.addEventListener('visibilitychange', function() {
-    if (document.hidden && isActive && !isBusy) stopPassthrough();
-  });
-
+  render();
 })();
 </script>
 </body>
